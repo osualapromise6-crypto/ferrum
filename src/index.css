@@ -1,0 +1,333 @@
+@import "tailwindcss";
+
+/* ───────────── Fonts — self-hosted, latin subset ───────────── */
+@font-face {
+  font-family: "Big Shoulders";
+  src: url("./assets/fonts/bigshoulders.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("./assets/fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/jbmono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/jbmono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ───────────── Design tokens ───────────── */
+@theme {
+  --font-display: "Big Shoulders", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #0a0a0a;
+  --color-iron: #101010;
+  --color-steel: #181818;
+  --color-line: #262626;
+  --color-smoke: #57544f;
+  --color-ash: #8f8b84;
+  --color-bone: #ece8df;
+  --color-molten: #ff3d00;
+  --color-ember: #b82c00;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-rise: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-toast: toast 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes rise {
+    from {
+      transform: translateY(70%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes toast {
+    from {
+      transform: translateY(130%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+/* ───────────── Base ───────────── */
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-width: thin;
+    scrollbar-color: #2e2e2e var(--color-ink);
+  }
+  body {
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-molten);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-molten);
+    outline-offset: 3px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: #2c2c2c;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-molten);
+}
+
+/* ───────────── Lenis ───────────── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ───────────── Custom cursor ───────────── */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+  html.has-cursor input[type="text"],
+  html.has-cursor input[type="email"],
+  html.has-cursor input[type="tel"],
+  html.has-cursor input[type="number"] {
+    cursor: text !important;
+  }
+}
+
+/* ───────────── Film grain ───────────── */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -10%;
+  z-index: 110;
+  opacity: 0.075;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.8s steps(4) infinite;
+}
+@keyframes grain {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-4%, 3%, 0);
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0);
+  }
+  75% {
+    transform: translate3d(-2%, -4%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ───────────── Rolling text hover ───────────── */
+.roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: top;
+}
+.roll > span {
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.roll > span:last-child {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(110%);
+}
+.group:hover .roll > span:first-child,
+.roll:hover > span:first-child {
+  transform: translateY(-110%);
+}
+.group:hover .roll > span:last-child,
+.roll:hover > span:last-child {
+  transform: translateY(0);
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-bone);
+}
+
+/* ───────────── Barbell plates ───────────── */
+@keyframes plate-r {
+  from {
+    transform: translateX(170%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes plate-l {
+  from {
+    transform: translateX(-170%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ───────────── Vertical marquee (PR board) ───────────── */
+.marquee-y {
+  animation: marquee-y 38s linear infinite;
+}
+.marquee-y.rev {
+  animation-direction: reverse;
+  animation-duration: 46s;
+}
+.pause-group:hover .marquee-y {
+  animation-play-state: paused;
+}
+@keyframes marquee-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* ───────────── Range input ───────────── */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+}
+.range:focus {
+  outline: none;
+}
+.range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-molten) var(--p, 50%), var(--color-line) var(--p, 50%));
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 22px;
+  width: 10px;
+  margin-top: -10px;
+  background: var(--color-bone);
+  border: 0;
+  transition: background 0.3s;
+}
+.range:hover::-webkit-slider-thumb {
+  background: var(--color-molten);
+}
+.range::-moz-range-track {
+  height: 2px;
+  background: var(--color-line);
+}
+.range::-moz-range-progress {
+  height: 2px;
+  background: var(--color-molten);
+}
+.range::-moz-range-thumb {
+  height: 22px;
+  width: 10px;
+  background: var(--color-bone);
+  border: 0;
+  border-radius: 0;
+}
+.range:focus-visible::-webkit-slider-thumb {
+  outline: 1px solid var(--color-molten);
+  outline-offset: 3px;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.field:-webkit-autofill,
+.field:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-ink);
+  transition: background-color 99999s ease-in-out 0s;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
+  }
+  .marquee-y {
+    animation-duration: 160s;
+  }
+}
